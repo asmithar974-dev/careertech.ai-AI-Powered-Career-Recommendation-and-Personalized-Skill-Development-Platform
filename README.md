@@ -1,173 +1,455 @@
+# 🚀 careertech.ai – AI-Powered Career Intelligence Platform
 
-# 🎓 careertech.ai
-### AI-Powered Career Recommendation and Personalized Skill Development Platform
+### Personalized Career Recommendation & Skill Development Platform
 
-## 📌 Project Overview
+An intelligent web application designed to help students identify suitable career paths, analyze their technical skills, understand skill gaps, match resumes with job descriptions, and plan their learning journey.
 
-careertech.ai is an AI-powered career guidance platform designed to help students identify suitable career paths, analyze their technical skills, and develop the skills required for their target careers.
+The platform combines Machine Learning, Natural Language Processing techniques, Python, Streamlit, and MySQL to support students in making informed career decisions.
 
-The platform combines machine learning, resume analysis, and personalized skill development features in one application.
+**Current Skills → Career Recommendation → Skill Gap Analysis → Learning Roadmap → Career Preparation**
 
-## 🎯 Problem Statement
+---
 
-Many students face difficulties in:
-- Choosing a suitable career path.
-- Understanding the technical skills required for a job.
-- Identifying their missing skills.
-- Matching their resumes with job descriptions.
-- Planning their learning journey.
+## 🌐 Project Links
 
-careertech.ai aims to address these challenges through an integrated career intelligence platform.
+- **GitHub Repository:** https://github.com/asmithar974-dev/careertech-ai
+- **Developer:** R. Asmitha
+
+*Live demo: To be added after deployment.*
+
+---
+
+## 🎯 Objectives
+
+- Recommend suitable career paths based on student skills.
+- Analyze technical skills and identify missing skills.
+- Compare student skills with career-specific requirements.
+- Match resumes against job descriptions.
+- Calculate skill coverage and job compatibility.
+- Maintain student academic and technical profiles.
+- Generate personalized learning roadmaps.
+- Support continuous skill development.
+
+---
 
 ## ✨ Key Features
 
-### 1. Career Recommendation
-- Recommends suitable career options based on student-related features.
-- Uses the K-Nearest Neighbors (KNN) algorithm.
+### 👤 1. User Registration & Login
 
-### 2. Job Description Matching
-- Upload resumes in PDF format.
-- Extracts text from resumes.
-- Identifies relevant technical skills.
-- Compares resumes with job descriptions using TF-IDF and cosine similarity.
+- User registration and login.
+- Password hashing using bcrypt.
+- Authentication and session management.
+- Personalized user access.
 
-### 3. Student Profile Management
-- Stores student information.
-- Manages education details.
-- Stores technical skills and programming languages.
-- Maintains career interests.
+### 📝 2. Student Profile Management
 
-### 4. Skill Gap Analysis
-- Compares existing student skills with career requirements.
-- Identifies available and missing skills.
-- Calculates skill coverage.
+Students can maintain their personal and academic information.
 
-### 5. Learning Roadmap
-- Provides a structured learning plan.
-- Organizes missing skills into weekly learning activities.
+Profile information includes:
 
-### 6. Course Recommendation
-- Provides a dedicated section for course recommendations.
+- College Name
+- Degree
+- Department
+- Study Year
+- Graduation Year
+- Target Career
+- Technical Skills
+- Programming Languages
+- Career Interests
+- Education Details
 
-### 7. Progress Tracking
-- Provides a dedicated section for monitoring learning progress.
+Profile information is stored in MySQL.
 
-## 🛠️ Technologies Used
+### 🧠 3. Machine Learning-Based Career Recommendation
 
-| Technology | Purpose |
+The platform uses the **K-Nearest Neighbors (KNN)** algorithm to recommend suitable career roles based on student skill information.
+
+The recommendation process:
+
+1. Collect student skill information.
+2. Process the skill data.
+3. Compare skills with career-related data.
+4. Apply the trained KNN model.
+5. Display suitable career recommendations.
+
+### 📄 4. Resume-Based Job Description Matching
+
+Students can upload their resumes in PDF format and enter a job description.
+
+The system uses:
+
+- PDF text extraction
+- Skill extraction
+- TF-IDF vectorization
+- Cosine similarity
+
+The system provides:
+
+- Extracted resume skills
+- Matched skills
+- Missing skills
+- Skill coverage percentage
+- Resume and job-description similarity score
+
+### 📊 5. Skill Gap Analysis
+
+The Skill Gap Analysis module compares the student's existing skills with the required skills for a selected career.
+
+It identifies:
+
+- Available skills
+- Matched skills
+- Missing skills
+- Required career skills
+- Skill coverage percentage
+
+Example:
+
+| Skill Category | Skills |
 |---|---|
-| Python | Backend development |
-| Streamlit | Web application interface |
-| Scikit-learn | Machine learning |
-| KNN | Career recommendation |
-| TF-IDF | Text feature extraction |
-| Cosine Similarity | Resume and job matching |
-| MySQL | Database management |
-| Pandas | Data processing |
-| NumPy | Numerical operations |
-| HTML and CSS | UI styling |
+| Existing Skills | Python, SQL, Pandas |
+| Missing Skills | Deep Learning, TensorFlow |
+| Target Career | AI Engineer |
 
-## 📂 Project Structure
+The analysis helps students understand which technical skills they need to develop.
+
+### 🗺️ 6. Personalized Learning Roadmap
+
+The platform generates a learning roadmap based on the student's existing skills and selected target career.
+
+The roadmap can include:
+
+- Skills to improve
+- Missing technical skills
+- Weekly learning topics
+- Practice activities
+- Learning assignments
+- Mini-project ideas
+- Career-related project suggestions
+
+The objective is to guide students from their current skill level toward their target career.
+
+### 📚 7. Course Recommendation
+
+The platform includes a dedicated course recommendation page as part of the student development workflow.
+
+*Course recommendation functionality should be verified before describing it as fully implemented.*
+
+### 📈 8. Progress Tracking
+
+A dedicated progress tracking page is included in the application structure to support monitoring learning activities.
+
+*Persistent database-based roadmap progress storage is a planned enhancement.*
+
+---
+
+## 🔄 Application Workflow
 
 ```text
-careertech-ai/
-│
-├── app.py
-├── requirements.txt
-├── README.md
-├── .gitignore
-│
-├── assets/
-├── database/
-├── dataset/
-├── models/
-├── notebooks/
-├── pages/
-├── src/
-├── tests/
-└── utils/
+          USER REGISTRATION
+                  ↓
+              USER LOGIN
+                  ↓
+          STUDENT PROFILE
+                  ↓
+       ENTER TECHNICAL SKILLS
+                  ↓
+       CAREER RECOMMENDATION
+                  ↓
+          SKILL GAP ANALYSIS
+                  ↓
+        RESUME JOB MATCHING
+                  ↓
+          TARGET CAREER
+                  ↓
+       PERSONALIZED ROADMAP
+                  ↓
+         LEARNING ACTIVITIES
+                  ↓
+          CAREER PREPARATION
 ```
 
-## ⚙️ Installation and Setup
+---
 
-### Step 1: Clone the repository
+## 🧠 Machine Learning & NLP Techniques
+
+### K-Nearest Neighbors (KNN)
+
+Used for recommending career roles based on skill-related information and the trained career recommendation model.
+
+### TF-IDF (Term Frequency–Inverse Document Frequency)
+
+Used to transform resume and job-description text into numerical feature representations.
+
+### Cosine Similarity
+
+Used to measure the similarity between resume content and job descriptions.
+
+### Skill Matching
+
+Compares extracted student skills with career-specific skill requirements to identify skill gaps.
+
+---
+
+## 🏗️ System Architecture
+
+```text
+                  ┌──────────────────────┐
+                  │         USER         │
+                  └──────────┬───────────┘
+                             ↓
+                  ┌──────────────────────┐
+                  │     STREAMLIT UI     │
+                  │                      │
+                  │ Registration / Login│
+                  │ Student Profile      │
+                  │ Career Recommendation│
+                  │ Job Matching         │
+                  │ Skill Gap Analysis   │
+                  │ Learning Roadmap     │
+                  │ Progress Tracking    │
+                  └──────────┬───────────┘
+                             ↓
+                  ┌──────────────────────┐
+                  │  APPLICATION LOGIC   │
+                  └──────────┬───────────┘
+                             ↓
+              ┌──────────────┴──────────────┐
+              ↓                             ↓
+      ┌────────────────┐           ┌────────────────┐
+      │  ML & NLP       │           │   MySQL        │
+      │                │           │   Database     │
+      │ KNN            │           │                │
+      │ TF-IDF         │           │ User Accounts  │
+      │ Cosine Similarity│         │ Student Profiles│
+      │ Skill Matching │           │ Profile Data   │
+      └────────────────┘           └────────────────┘
+```
+
+---
+
+## 🛠️ Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Frontend / UI | Streamlit |
+| Styling | HTML, CSS |
+| Machine Learning | Scikit-learn |
+| ML Algorithm | K-Nearest Neighbors |
+| NLP Techniques | TF-IDF, Cosine Similarity |
+| Data Processing | Pandas, NumPy |
+| Database | MySQL |
+| Database Connectivity | mysql-connector-python |
+| Authentication | bcrypt |
+| Resume Processing | PDF Text Extraction |
+| Development Tools | VS Code, MySQL Workbench |
+| Version Control | Git, GitHub |
+
+---
+
+## 📁 Project Structure
+
+```text
+AI-Career-Intelligence-Platform/
+│
+├── app.py
+│
+├── pages/
+│   ├── 1_Career_Recommendation.py
+│   ├── 2_Job_Matching.py
+│   ├── 3_Student_Profile.py
+│   ├── 4_Skill_Gap_Analysis.py
+│   ├── 5_Learning_Roadmap.py
+│   ├── 6_Course_Recommendation.py
+│   └── 7_Progress_Tracking.py
+│
+├── src/
+│   ├── skill_gap.py
+│   ├── job_matcher.py
+│   └── resume_parser.py
+│
+├── utils/
+│   ├── auth.py
+│   ├── profile.py
+│   └── ui.py
+│
+├── database/
+│   └── db.py
+│
+├── models/
+│
+├── dataset/
+│
+├── assets/
+│   └── style.css
+│
+├── tests/
+│
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
+
+*Note: This is the intended overview of the project structure. Update it if your actual folders or filenames differ.*
+
+---
+
+## ⚙️ Installation & Local Setup
+
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/asmithar974-dev/careertech-ai.git
 ```
 
-### Step 2: Navigate to the project folder
+### 2. Navigate to the Project Folder
 
 ```bash
-cd careertech-ai
+cd AI-Career-Intelligence-Platform
 ```
 
-### Step 3: Create a virtual environment
-
-```bash
-python -m venv .venv
-```
-
-### Step 4: Activate the virtual environment
+### 3. Create a Virtual Environment
 
 Windows:
 
 ```bash
+python -m venv .venv
 .venv\Scripts\activate
 ```
 
-### Step 5: Install dependencies
+### 4. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Step 6: Configure MySQL
+### 5. Configure MySQL Database
 
-Create the required MySQL database and configure your database credentials in a local `.env` file.
+- Install and start MySQL Server.
+- Create the project database.
+- Configure the database connection in the project's environment configuration.
+- Create the required database tables.
+- Keep database credentials private.
 
-Do not upload your `.env` file to GitHub.
-
-### Step 7: Run the application
+### 6. Run the Application
 
 ```bash
 streamlit run app.py
 ```
 
-## 🧠 Machine Learning Approach
+The application will open in your browser, usually at:
 
-### Career Recommendation
+```text
+http://localhost:8501
+```
 
-The platform uses the K-Nearest Neighbors (KNN) algorithm to identify similar career profiles based on numerical features.
+### 7. Create an Account
 
-### Resume and Job Matching
+- Register as a new student.
+- Log in using your account.
+- Complete your student profile.
+- Add your technical skills.
+- Explore career recommendations.
+- Analyze your skill gaps.
+- Upload your resume for job matching.
+- Explore your learning roadmap.
 
-The platform uses:
-- TF-IDF Vectorization
-- Cosine Similarity
+---
 
-These techniques help compare resume content with job descriptions.
+## 🗄️ Database
 
-## 🚀 Future Enhancements
+The application uses MySQL to store user account and student profile information.
 
-- Generative AI-based career guidance.
-- Real-time job market integration.
-- Improved personalized course recommendations.
+Main database components include:
+
+| Component | Purpose |
+|---|---|
+| Users | Account and authentication information |
+| Student Profiles | Academic and career details |
+| Technical Skills | Student skill information |
+
+Additional database tables can be introduced for persistent roadmap and learning progress storage.
+
+---
+
+## 🔐 Security
+
+The project follows basic application security practices:
+
+- Password hashing using bcrypt.
+- Database credentials maintained outside public source code.
+- Environment-based configuration.
+- Login authentication and session management.
+- `.env` excluded from Git version control.
+
+Never upload database passwords, API keys, or personal student information to GitHub.
+
+---
+
+## 🔮 Future Enhancements
+
+- AI-powered roadmap generation using an LLM.
 - Persistent learning progress tracking.
-- Advanced career recommendation models.
+- Career readiness prediction.
+- Advanced skill proficiency analysis.
+- Course and certification recommendations.
+- Resume-based automatic skill extraction.
+- Job-market trend analysis.
+- Internship recommendations.
+- Real-time job recommendations.
+- Interview preparation.
+- Career-specific project recommendations.
+- Cloud database integration and online deployment.
 
-## 👩‍💻 Developer
+---
 
-**R. Asmitha**
+## ⚠️ Limitations
 
-B.Tech – Artificial Intelligence and Data Science
+- Career recommendations depend on the available career dataset and skill mappings.
+- Resume matching depends on the quality of extracted PDF text.
+- Skill gap results depend on the accuracy of user-provided skills.
+- Similarity scores are indicative and do not guarantee job selection.
+- Roadmap progress persistence requires further database integration.
 
-Interested in Artificial Intelligence, Machine Learning, and Python Development.
+---
 
-GitHub: https://github.com/asmithar974-dev
+## 🤝 Contributing
 
-LinkedIn: https://www.linkedin.com/in/asmitha-r-351933356
+Contributions and suggestions are welcome.
+
+1. Fork the repository.
+2. Create a new branch.
+3. Make your changes.
+4. Test the application.
+5. Commit your changes.
+6. Push your branch.
+7. Create a Pull Request.
+
+---
 
 ## 📄 License
 
-This project is developed for educational and portfolio purposes.
+This project is developed as an academic and portfolio project.
+
+---
+
+## 👩‍💻 Author
+
+**R. Asmitha**
+
+B.Tech – Artificial Intelligence and Data Science  
+K.L.N. College of Engineering, Madurai, Tamil Nadu
+
+**Career Interest:** Artificial Intelligence & Machine Learning
+
+- GitHub: https://github.com/asmithar974-dev
+- LinkedIn: https://www.linkedin.com/in/asmitha-r-351933356
+
+---
+
+## ⭐ Support
+
+If you find this project useful, consider giving the repository a ⭐ star.
+
+**careertech.ai – Discover Your Career. Identify Your Skill Gaps. Build Your Future.**
